@@ -21,18 +21,9 @@ namespace owd.SpellSlots.Patches.Il2CppInputManagerPatches
             
             PluginLogger.LogInfo("=== Il2Cpp.InputManager.PlayerUseMagic1Input PREFIX ===");
 
-            Il2Cpp.Player player = CachedObjects.playerInstance;
-
-            if(!player)
+            if(ModInput.CheckVanillaOperationAndCastSpell(ModInput.VanillaOperation.CastSpell))
             {
-                return true;
-            }
-
-            // player.AddEvent(Il2CppGameDef.InputSettingType.UseMagic1);
-
-            if(!player.IsCanControl(Il2CppGameDef.InputSettingType.UseMagic1))
-            {
-                return true;
+                return false;
             }
             
             return true;

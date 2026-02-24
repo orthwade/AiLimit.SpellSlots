@@ -56,26 +56,80 @@ namespace owd.SpellSlots
             {
                 Player player = CachedObjects.playerInstance;
 
-                if( !player && 
-                    !player.IsCanControl(Il2CppGameDef.InputSettingType.UseMagic1))
+                if (!player)
                 {
+                    PluginLogger.LogInfo("Check failed: player is null");
                     return false;
                 }
 
-                MagicHelpers.ModMagic modMagic = MagicHelpers.GetMagicByType(AssignedMagic);
-
-                if(modMagic == null)
+                if (!player.IsCanControl(Il2CppGameDef.InputSettingType.UseMagic1))
                 {
+                    PluginLogger.LogInfo("Check failed: player cannot control UseMagic1");
                     return false;
                 }
 
-                if(!SpellFrameActive)
+                if (player.IsDown)
                 {
+                    PluginLogger.LogInfo("Check failed: player is down");
                     return false;
                 }
-                    
-                MagicSystem.ChangeMagicSlot(MagicSystem.MagicSlotType.R1, modMagic.MagicInfo.UniqueId);
 
+                if (!player.CanTargetOther)
+                {
+                    PluginLogger.LogInfo("Check failed: player cannot target other");
+                    return false;
+                }
+
+                if (player._IsSleeping)
+                {
+                    PluginLogger.LogInfo("Check failed: player is sleeping");
+                    return false;
+                }
+
+                if (!player.IsGrounded())
+                {
+                    PluginLogger.LogInfo("Check failed: player is not grounded");
+                    return false;
+                }
+
+                if (!player.IsRealGrounded())
+                {
+                    PluginLogger.LogInfo("Check failed: player is not real grounded");
+                    return false;
+                }
+
+                if (!player.CanChangeWeapon())
+                {
+                    PluginLogger.LogInfo("Check failed: player cannot change weapon");
+                    return false;
+                }
+
+                var magicData = MagicHelpers.GetMagicByType(AssignedMagic);
+                if (magicData == null)
+                {
+                    PluginLogger.LogInfo($"Check failed: magicData is null for AssignedMagic={AssignedMagic}");
+                    return false;
+                }
+
+                if (!player.CanUseMagicArm(magicData.MagicDefine))
+                {
+                    PluginLogger.LogInfo("Check failed: player cannot use magic arm");
+                    return false;
+                }
+
+                if (player.IsHide())
+                {
+                    PluginLogger.LogInfo("Check failed: player is hidden");
+                    return false;
+                }
+
+                if (!SpellFrameActive)
+                {
+                    PluginLogger.LogInfo("Check failed: SpellFrameActive is false");
+                    return false;
+                }
+
+                MagicSystem.ChangeMagicSlot(MagicSystem.MagicSlotType.R1, magicData.MagicInfo.UniqueId);
                 player.AddEvent(InputSettingType.UseMagic1);
 
                 PluginLogger.LogInfo($"Attempting to cast spell: {AssignedMagic}");

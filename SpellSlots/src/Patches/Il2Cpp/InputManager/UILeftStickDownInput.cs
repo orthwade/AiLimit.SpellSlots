@@ -15,7 +15,7 @@ namespace owd.SpellSlots.Patches.Il2CppInputManagerPatches
                 return true;
             }
             
-            PluginLogger.LogInfo("=== Il2Cpp.InputManager.UILeftStickDownInput PREFIX ===");
+            // PluginLogger.LogInfo("=== Il2Cpp.InputManager.UILeftStickDownInput PREFIX ===");
             
             return true;
         }
@@ -28,7 +28,7 @@ namespace owd.SpellSlots.Patches.Il2CppInputManagerPatches
                 return;
             }
 
-            PluginLogger.LogInfo("=== Il2Cpp.InputManager.UILeftStickDownInput POSTFIX ===");
+            // PluginLogger.LogInfo("=== Il2Cpp.InputManager.UILeftStickDownInput POSTFIX ===");
         }
     }
 }

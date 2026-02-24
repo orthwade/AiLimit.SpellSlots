@@ -16,6 +16,11 @@ namespace owd.SpellSlots.Patches.Il2CppInputManagerPatches
             }
             
             PluginLogger.LogInfo("=== Il2Cpp.InputManager.PlayerJumpInput PREFIX ===");
+
+            if(ModInput.CheckVanillaOperationAndCastSpell(ModInput.VanillaOperation.Jump))
+            {
+                return false;
+            }
             
             return true;
         }

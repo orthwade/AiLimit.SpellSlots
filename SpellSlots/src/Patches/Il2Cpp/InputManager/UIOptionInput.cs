@@ -29,6 +29,8 @@ namespace owd.SpellSlots.Patches.Il2CppInputManagerPatches
             }
 
             PluginLogger.LogInfo("=== Il2Cpp.InputManager.UIOptionInput POSTFIX ===");
+
+            ModInput.SpellFrameActive = false;
         }
     }
 }

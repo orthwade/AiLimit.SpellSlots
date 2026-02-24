@@ -16,6 +16,11 @@ namespace owd.SpellSlots.Patches.Il2CppInputManagerPatches
             }
             
             PluginLogger.LogInfo("=== Il2Cpp.InputManager.PlayerUseMagic1Input_GamePad PREFIX ===");
+
+            if(ModInput.CheckVanillaOperationAndCastSpell(ModInput.VanillaOperation.CastSpell))
+            {
+                return false;
+            }
             
             return true;
         }
