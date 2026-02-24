@@ -1,0 +1,98 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+
+    <OutputType>Library</OutputType>
+
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- ====== Game Path (EDIT THIS) ====== -->
+  <PropertyGroup>
+    <GameDir>C:\app\Steam\steamapps\common\AI Limit</GameDir>
+    <ProcessName>AI-LIMIT</ProcessName>
+  </PropertyGroup>
+
+  <!-- ================= REFERENCES ================= -->
+  <ItemGroup>
+
+    <!-- MelonLoader Core -->
+    <Reference Include="MelonLoader">
+      <HintPath>$(GameDir)\MelonLoader\net6\MelonLoader.dll</HintPath>
+    </Reference>
+
+    <Reference Include="0Harmony">
+      <HintPath>$(GameDir)\MelonLoader\net6\0Harmony.dll</HintPath>
+    </Reference>
+
+    <!-- IL2CPP Generated Assemblies -->
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(GameDir)\MelonLoader\Il2CppAssemblies\Assembly-CSharp.dll</HintPath>
+    </Reference>
+
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameDir)\MelonLoader\Il2CppAssemblies\UnityEngine.CoreModule.dll</HintPath>
+    </Reference>
+
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(GameDir)\MelonLoader\Il2CppAssemblies\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="Unity.InputSystem">
+      <HintPath>$(GameDir)\MelonLoader\Il2CppAssemblies\Unity.InputSystem.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>$(GameDir)\MelonLoader\Il2CppAssemblies\UnityEngine.PhysicsModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppSenseGame.Logic">
+      <HintPath>$(GameDir)\MelonLoader\Il2CppAssemblies\Il2CppSenseGame.Logic.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppSenseGame.Tasks">
+      <HintPath>$(GameDir)\MelonLoader\Il2CppAssemblies\Il2CppSenseGame.Tasks.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppSenseGame.MonoEx">
+      <HintPath>$(GameDir)\MelonLoader\Il2CppAssemblies\Il2CppSenseGame.MonoEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2Cppmscorlib">
+      <HintPath>$(GameDir)\MelonLoader\Il2CppAssemblies\Il2Cppmscorlib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppInterop.Runtime">
+      <HintPath>$(GameDir)\MelonLoader\net6\Il2CppInterop.Runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- ================= DEPENDENCIES ================= -->
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <!-- ================= AUTO DEPLOY ================= -->
+  <Target Name="DeployMod" AfterTargets="Build">
+
+    <!-- Kill Game If Running -->
+  <Exec Command="powershell -Command &quot;while (Get-Process -Name '$(ProcessName)' -ErrorAction SilentlyContinue) { Stop-Process -Name '$(ProcessName)' -Force; Start-Sleep -Milliseconds 200 }&quot;" />
+
+    <!-- Copy Mod DLL to Mods folder -->
+    <Copy SourceFiles="$(TargetDir)$(TargetName).dll"
+          DestinationFolder="$(GameDir)\Mods\"
+          OverwriteReadOnlyFiles="true" />
+
+    <!-- Restart Game -->
+    <Exec Command="powershell -Command &quot;Start-Process 'steam://run/2407270'&quot;" />
+  </Target>
+
+</Project>

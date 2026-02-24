@@ -1,0 +1,23 @@
+using HarmonyLib;
+using MelonLoader;
+
+namespace owd.SpellSlots.Patches.Il2CppPlayerPatches
+{
+    [HarmonyPatch(typeof(Il2Cpp.Player), "AddEvent",  new[] { typeof(Il2CppGameDef.InputSettingType) })]
+    internal static class AddEventPatch
+    {
+        [HarmonyPrefix]
+        private static bool Prefix(Il2Cpp.Player __instance, Il2CppGameDef.InputSettingType controlEvent)
+        {
+            if(!__instance)
+            {
+                return true;
+            }
+            
+            PluginLogger.LogInfo("=== Il2Cpp.Player.AddEvent PREFIX ===");
+            PluginLogger.LogInfo($"AddEvent: {(controlEvent) }");
+
+            return true;
+        }
+    }
+}
