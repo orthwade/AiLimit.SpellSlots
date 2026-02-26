@@ -9,7 +9,7 @@ namespace owd.SpellSlots
         private static MelonPreferences_Category _category;
         private static MelonPreferences_Entry<bool> _loggingEnabled;
 
-        class SpellSlotEntry
+        public class SpellSlotEntry
         {
             public MelonPreferences_Entry<ControlOverride> controlOverrideEntry;
             public MelonPreferences_Entry<MagicType> magicTypeEntry;
@@ -23,6 +23,19 @@ namespace owd.SpellSlots
 
         private static Dictionary<SpellSlot.Id, SpellSlotEntry> spellSlotEntries = 
         new Dictionary<SpellSlot.Id, SpellSlotEntry>();
+
+        public static SpellSlotEntry GetSpellSlotEntry(SpellSlot.Id slotId)
+        {
+            if (spellSlotEntries.TryGetValue(slotId, out var entry))
+            {
+                return entry;
+            }
+            else
+            {
+                PluginLogger.LogError($"No config entry found for Slot {slotId}");
+                return null;
+            }
+        }
 
         public static void SetSpellSlotEntry(SpellSlot spellSlot)
         {
@@ -50,6 +63,7 @@ namespace owd.SpellSlots
                 PluginLogger.LogInfo($"Loaded config for Slot {spellSlot.ID}: ControlOverride={spellSlotEntries[spellSlot.ID].controlOverrideEntry.Value}, MagicType={spellSlotEntries[spellSlot.ID].magicTypeEntry.Value}");
                 spellSlot.SetControlOverride(spellSlotEntries[spellSlot.ID].controlOverrideEntry.Value);
                 spellSlot.SetMagicType(spellSlotEntries[spellSlot.ID].magicTypeEntry.Value);
+                
             }
         }
 

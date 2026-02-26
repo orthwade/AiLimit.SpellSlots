@@ -36,14 +36,14 @@ namespace owd.SpellSlots.Patches.Il2CppPlayerPatches
                     }
                     break;
 
-                case Il2CppGameDef.InputSettingType.UseCommonItem:
-                    if(ModInput.CheckControlOverrideAndCastSpell(ControlOverride.UseLifeDew))
+                case Il2CppGameDef.InputSettingType.UseItem:
+                    if(ModInput.CheckControlOverrideAndCastSpell(ControlOverride.UseItem))
                     {
                         return false;
                     }
                     break;
 
-                case Il2CppGameDef.InputSettingType.UseItem:
+                case Il2CppGameDef.InputSettingType.UseCommonItem:
                     if(ModInput.CheckControlOverrideAndCastSpell(ControlOverride.UseLifeDew))
                     {
                         return false;

@@ -13,10 +13,15 @@ namespace owd.SpellSlots
             if (ControlOverride == ControlOverride.None)
                 return null;
 
+            PluginLogger.LogInfo($"Checking for ControlOverride: {ControlOverride}");
+
             foreach (var slot in SpellSlot.GetSlots())
             {
                 if (slot.controlOverride == ControlOverride)
+                {
+                    PluginLogger.LogInfo($"Found matching slot: {slot.ID} with MagicType: {slot.magicType}");
                     return slot;
+                }
             }
 
             return null;
@@ -24,6 +29,8 @@ namespace owd.SpellSlots
 
         public static bool CheckControlOverrideAndCastSpell(ControlOverride ControlOverride)
         {
+            PluginLogger.LogInfo($"Checking control override: {ControlOverride}");
+            
             SpellSlot slot = GetSlot(ControlOverride);
 
             if(slot == null || slot.controlOverride == ControlOverride.None)

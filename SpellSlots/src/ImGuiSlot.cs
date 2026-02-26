@@ -53,8 +53,12 @@ namespace owd.SpellSlots
             public ImGuiSlot(SpellSlot spellSlot)
             {
                 this.spellSlot = spellSlot;
-                this.controlDropdown = new ImGuiDropDown(spellSlot.controlOverride.ToString(), _cachedOperationNames);
-                this.spellDropdown = new ImGuiDropDown(spellSlot.MagicName(), _cachedMagicTypeNames);
+
+                int controlIndex = _cachedOperationValues.IndexOf(spellSlot.controlOverride);
+                int magicTypeIndex = _cachedMagicTypes.IndexOf(spellSlot.magicType);
+
+                this.controlDropdown = new ImGuiDropDown(_cachedOperationNames, controlIndex);
+                this.spellDropdown = new ImGuiDropDown(_cachedMagicTypeNames, magicTypeIndex);
             }
 
             public void Draw()
@@ -69,8 +73,23 @@ namespace owd.SpellSlots
                 int newControlIndex = controlDropdown.Draw();
                 if (newControlIndex >= 0)
                 {
-                    spellSlot.SetControlOverride(_cachedOperationValues[newControlIndex]);
+                    ControlOverride newControl = _cachedOperationValues[newControlIndex];
+                    spellSlot.SetControlOverride(newControl);
                     Conf.SetSpellSlotEntry(spellSlot);
+
+                    if(newControl != ControlOverride.None)
+                    {
+                        foreach(var slot in SpellSlot.GetSlots())
+                        {
+                            if(slot != spellSlot && slot.controlOverride == newControl)
+                            {
+                                slot.SetControlOverride(ControlOverride.None);
+                                Conf.SetSpellSlotEntry(slot);
+                            }
+                        }
+                    }
+
+
                 }
                 GUILayout.EndVertical();
 

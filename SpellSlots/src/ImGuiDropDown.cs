@@ -2,16 +2,15 @@ using UnityEngine;
 
 public class ImGuiDropDown
 {
-    public string mainButtonName;
     public List<string> buttons = new List<string>();
 
     private bool isOpen = false;
-    private int selectedIndex = -1;
+    public int selectedIndex = -1;
 
-    public ImGuiDropDown(string mainButtonName, List<string> buttons)
+    public ImGuiDropDown(List<string> buttons, int index = -1)
     {
-        this.mainButtonName = mainButtonName;
         this.buttons = buttons;
+        this.selectedIndex = index;
     }
 
     public int Draw()
@@ -21,7 +20,7 @@ public class ImGuiDropDown
         GUILayout.BeginVertical(GUILayout.Width(200));
 
         // Main button
-        string label = selectedIndex >= 0 ? buttons[selectedIndex] : mainButtonName;
+        string label = selectedIndex >= 0 ? buttons[selectedIndex] : buttons[0];
 
         if (GUILayout.Button(label, GUILayout.Height(25)))
         {
