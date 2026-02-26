@@ -1,4 +1,4 @@
-using HarmonyLib;
+/*`r`nusing HarmonyLib;
 using Il2Cpp;
 using MelonLoader;
 
@@ -32,3 +32,4 @@ namespace owd.SpellSlots.Patches.Il2CppInputManagerPatches
         }
     }
 }
+`r`n*/

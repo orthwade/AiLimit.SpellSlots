@@ -35,6 +35,20 @@ namespace owd.SpellSlots.Patches.Il2CppPlayerPatches
                         return false;
                     }
                     break;
+
+                case Il2CppGameDef.InputSettingType.UseCommonItem:
+                    if(ModInput.CheckControlOverrideAndCastSpell(ControlOverride.UseLifeDew))
+                    {
+                        return false;
+                    }
+                    break;
+
+                case Il2CppGameDef.InputSettingType.UseItem:
+                    if(ModInput.CheckControlOverrideAndCastSpell(ControlOverride.UseLifeDew))
+                    {
+                        return false;
+                    }
+                    break;
                     
                 default:
                     break;

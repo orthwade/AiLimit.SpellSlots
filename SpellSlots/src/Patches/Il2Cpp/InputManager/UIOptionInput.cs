@@ -7,18 +7,18 @@ namespace owd.SpellSlots.Patches.Il2CppInputManagerPatches
     [HarmonyPatch(typeof(Il2Cpp.InputManager), nameof(Il2Cpp.InputManager.UIOptionInput))]
     internal static class UIOptionInputPatch
     {
-        [HarmonyPrefix]
-        private static bool Prefix(Il2Cpp.InputManager __instance, UnityEngine.InputSystem.InputAction.CallbackContext obj)
-        {
-            if(__instance == null)
-            {
-                return true;
-            }
+        // [HarmonyPrefix]
+        // private static bool Prefix(Il2Cpp.InputManager __instance, UnityEngine.InputSystem.InputAction.CallbackContext obj)
+        // {
+        //     if(__instance == null)
+        //     {
+        //         return true;
+        //     }
             
-            PluginLogger.LogInfo("=== Il2Cpp.InputManager.UIOptionInput PREFIX ===");
+        //     PluginLogger.LogInfo("=== Il2Cpp.InputManager.UIOptionInput PREFIX ===");
             
-            return true;
-        }
+        //     return true;
+        // }
 
         [HarmonyPostfix]
         private static void Postfix(Il2Cpp.InputManager __instance, UnityEngine.InputSystem.InputAction.CallbackContext obj)

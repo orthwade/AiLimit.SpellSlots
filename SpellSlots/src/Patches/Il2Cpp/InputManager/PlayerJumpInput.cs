@@ -25,15 +25,15 @@ namespace owd.SpellSlots.Patches.Il2CppInputManagerPatches
             return true;
         }
 
-        [HarmonyPostfix]
-        private static void Postfix(Il2Cpp.InputManager __instance, UnityEngine.InputSystem.InputAction.CallbackContext obj)
-        {
-            if (__instance == null)
-            {
-                return;
-            }
+        // [HarmonyPostfix]
+        // private static void Postfix(Il2Cpp.InputManager __instance, UnityEngine.InputSystem.InputAction.CallbackContext obj)
+        // {
+        //     if (__instance == null)
+        //     {
+        //         return;
+        //     }
 
-            PluginLogger.LogInfo("=== Il2Cpp.InputManager.PlayerJumpInput POSTFIX ===");
-        }
+        //     PluginLogger.LogInfo("=== Il2Cpp.InputManager.PlayerJumpInput POSTFIX ===");
+        // }
     }
 }
