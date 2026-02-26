@@ -17,7 +17,7 @@ namespace owd.SpellSlots.Patches.Il2CppInputManagerPatches
             
             PluginLogger.LogInfo("=== Il2Cpp.InputManager.PlayerInteractionInput PREFIX ===");
 
-            if(ModInput.CheckVanillaOperationAndCastSpell(ModInput.VanillaOperation.InteractCheck))
+            if(ModInput.CheckControlOverrideAndCastSpell(ControlOverride.InteractCheck))
             {
                 return false;
             }

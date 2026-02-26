@@ -21,7 +21,7 @@ namespace owd.SpellSlots.Patches.Il2CppInputManagerPatches
             
             PluginLogger.LogInfo("=== Il2Cpp.InputManager.PlayerUseMagic1Input PREFIX ===");
 
-            if(ModInput.CheckVanillaOperationAndCastSpell(ModInput.VanillaOperation.CastSpell))
+            if(ModInput.CheckControlOverrideAndCastSpell(ControlOverride.CastSpell))
             {
                 return false;
             }

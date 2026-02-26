@@ -17,12 +17,10 @@ namespace owd.SpellSlots
             PluginLogger.Init(this);
             PluginLogger.LogInfo("Initialized!");
 
-            ModInput.Init();
+            SpellSlot.Init();
 
             Conf.Init();
-            Conf.SetLogging(false);
-            MelonPreferences.Save();
-            MelonLogger.Msg("LoggingEnabled set to false and saved.");
+
 
             _harmony = new HarmonyLib.Harmony("com.owd.AiLimit.SpellSlots");
             _harmony.PatchAll();

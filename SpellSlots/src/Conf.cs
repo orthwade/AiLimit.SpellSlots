@@ -1,5 +1,6 @@
 using MelonLoader;
 using MelonLoader.Utils;
+using Il2CppGameDef;
 
 namespace owd.SpellSlots
 {
@@ -8,15 +9,28 @@ namespace owd.SpellSlots
         private static MelonPreferences_Category _category;
         private static MelonPreferences_Entry<bool> _loggingEnabled;
 
-        public class Entry<T>
+        class SpellSlotEntry
         {
-            public MelonPreferences_Entry<T> melonEntry;
-            public string Name { get; }
+            public MelonPreferences_Entry<ControlOverride> controlOverrideEntry;
+            public MelonPreferences_Entry<MagicType> magicTypeEntry;
 
-            public Entry(string name, T defaultValue, MelonPreferences_Category category)
+            public SpellSlotEntry(SpellSlot.Id slotId)
             {
-                Name = name;
-                melonEntry = category.CreateEntry(Name, defaultValue);
+                controlOverrideEntry = Conf.CreateEntry($"{slotId}_ControlOverride", ControlOverride.None);
+                magicTypeEntry = Conf.CreateEntry($"{slotId}_MagicType", MagicType.None);
+            }
+        }
+
+        private static Dictionary<SpellSlot.Id, SpellSlotEntry> spellSlotEntries = 
+        new Dictionary<SpellSlot.Id, SpellSlotEntry>();
+
+        public static void SetSpellSlotEntry(SpellSlot spellSlot)
+        {
+            if (spellSlotEntries.TryGetValue(spellSlot.ID, out var entry))
+            {
+                entry.controlOverrideEntry.Value = spellSlot.controlOverride;
+                entry.magicTypeEntry.Value = spellSlot.magicType;
+                MelonPreferences.Save();
             }
         }
 
@@ -29,17 +43,19 @@ namespace owd.SpellSlots
             MelonPreferences.Load();
 
             _loggingEnabled = _category.CreateEntry("LoggingEnabled", true);
+
+            foreach (SpellSlot spellSlot in SpellSlot.GetSlots())
+            {
+                spellSlotEntries[spellSlot.ID] = new SpellSlotEntry(spellSlot.ID);
+                PluginLogger.LogInfo($"Loaded config for Slot {spellSlot.ID}: ControlOverride={spellSlotEntries[spellSlot.ID].controlOverrideEntry.Value}, MagicType={spellSlotEntries[spellSlot.ID].magicTypeEntry.Value}");
+                spellSlot.SetControlOverride(spellSlotEntries[spellSlot.ID].controlOverrideEntry.Value);
+                spellSlot.SetMagicType(spellSlotEntries[spellSlot.ID].magicTypeEntry.Value);
+            }
         }
 
-        public static void Load()
+        public static MelonPreferences_Entry<T> CreateEntry<T>(string entryName, T defaultValue)
         {
-            MelonPreferences.Load();
-        }
-
-        public static Entry<T> CreateEntry<T>(string entryName, T defaultValue)
-        {
-            Entry<T> entry = new Entry<T>(entryName, defaultValue, _category);
-            return entry;
+            return _category.CreateEntry(entryName, defaultValue);
         }
 
         public static bool IsLoggingEnabled()

@@ -17,7 +17,7 @@ namespace owd.SpellSlots.Patches.Il2CppInputManagerPatches
             
             PluginLogger.LogInfo("=== Il2Cpp.InputManager.PlayerGamePadRushInput PREFIX ===");
 
-            if(ModInput.CheckVanillaOperationAndCastSpell(ModInput.VanillaOperation.Sprint))
+            if(ModInput.CheckControlOverrideAndCastSpell(ControlOverride.Sprint))
             {
                 return false;
             }

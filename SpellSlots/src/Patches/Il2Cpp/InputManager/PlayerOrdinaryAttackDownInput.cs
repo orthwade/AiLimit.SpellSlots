@@ -17,6 +17,13 @@ namespace owd.SpellSlots.Patches.Il2CppInputManagerPatches
             
             PluginLogger.LogInfo("=== Il2Cpp.InputManager.PlayerOrdinaryAttackDownInput PREFIX ===");
             
+
+            if(ImGui.IsOpen)
+            {
+                PluginLogger.LogInfo("=== Il2Cpp.InputManager.PlayerOrdinaryAttackDownInput Blocking: ImGui.IsOpen ===");
+                return false;
+            }
+
             return true;
         }
 

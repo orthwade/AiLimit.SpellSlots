@@ -16,7 +16,13 @@ namespace owd.SpellSlots.Patches.Il2CppInputManagerPatches
             }
             
             PluginLogger.LogInfo("=== Il2Cpp.InputManager.PlayerSpecialSkillButtonDown PREFIX ===");
-            
+           
+            if(ImGui.IsOpen)
+            {
+                PluginLogger.LogInfo("=== Il2Cpp.InputManager.PlayerSpecialSkillButtonDown Blocking: ImGui.IsOpen ===");
+                return false;
+            }
+
             return true;
         }
 

@@ -6,68 +6,107 @@ using Il2CppGameDef;
 
 namespace owd.SpellSlots
 {
-    internal class ImGuiSlot
+    public static class ImGuiSlots
     {
         // -------------------------
         // Cached Enums (IL2CPP Safe)
         // -------------------------
 
-        private static readonly Dictionary<ModInput.VanillaOperation, string> _cachedOperations =
-            Enum.GetValues(typeof(ModInput.VanillaOperation))
-                .Cast<ModInput.VanillaOperation>()
+        private static readonly Dictionary<ControlOverride, string> _cachedOperations =
+            Enum.GetValues(typeof(ControlOverride))
+                .Cast<ControlOverride>()
                 .ToDictionary(
                     op => op,
                     op => op.ToString()
                 );
 
-        private static readonly MagicType[] _cachedMagicTypes =
-            (MagicType[])Enum.GetValues(typeof(MagicType));
+        private static readonly List<string> _cachedOperationNames = 
+        _cachedOperations.Values.ToList();
 
-        // -------------------------
-        // Slot Data
-        // -------------------------
+        private static readonly List<string> _cachedMagicTypeNames = 
+        MagicHelpers.MagicNameByType.Values.ToList();
+        internal static string SpellSlotControlOverrideName(SpellSlot slot)
+        {
+            if (slot == null)
+            {
+                PluginLogger.LogError("SpellSlotControlOverrideName received null slot");
+                return "None";
+            }
 
-        public Conf.Entry<ModInput.VanillaOperation> confEntryControls;
-        public Conf.Entry<MagicType> confEntrySpell;
+            return _cachedOperations[slot.controlOverride];
+        }
 
-        // -------------------------
-        // Static Slot Array (8 Slots)
-        // -------------------------
 
-        public static ImGuiSlot[] Slots = new ImGuiSlot[8];
+        class ImGuiSlot
+        {
+            private SpellSlot spellSlot;
+            private ImGuiDropDown controlDropdown;
+            private ImGuiDropDown spellDropdown;
+
+            public ImGuiSlot(SpellSlot spellSlot)
+            {
+                this.spellSlot = spellSlot;
+                this.controlDropdown = new ImGuiDropDown(spellSlot.controlOverride.ToString(), _cachedOperationNames);
+                this.spellDropdown = new ImGuiDropDown(spellSlot.MagicName(), _cachedMagicTypeNames);
+            }
+
+            public void Draw()
+            {
+                GUILayout.BeginVertical("box");
+
+                GUILayout.Label($"Slot {spellSlot.IntId() + 1}");
+
+                GUILayout.BeginHorizontal();
+
+                GUILayout.BeginVertical(GUILayout.Width(130));
+                int newControlIndex = controlDropdown.Draw();
+                if (newControlIndex >= 0)
+                {
+                    spellSlot.SetControlOverride((ControlOverride)newControlIndex);
+                    Conf.SetSpellSlotEntry(spellSlot);
+                }
+                GUILayout.EndVertical();
+
+                GUILayout.BeginVertical(GUILayout.Width(130));
+                int newSpellTypeIndex = spellDropdown.Draw();
+                if (newSpellTypeIndex >= 0)
+                {
+                    spellSlot.SetMagicType((MagicType)newSpellTypeIndex);
+                    Conf.SetSpellSlotEntry(spellSlot);
+                }
+                GUILayout.EndVertical();
+
+                GUILayout.EndHorizontal();
+                GUILayout.EndVertical();
+            }
+        }
+
+        private static ImGuiSlot[] Slots = new ImGuiSlot[SpellSlot.Amount];
+
+
 
         private static bool IsInitialized = false;
+        private static bool drawLoggedExceptionOnce = false;
 
         public static void Initialize()
         {
-            if(IsInitialized)
+            if (IsInitialized)
                 return;
-
-            for (int i = 0; i < 8; i++)
+            
+            for (int i = 0; i < SpellSlot.Amount; i++)
             {
-                Slots[i] = new ImGuiSlot
-                {
-                    confEntryControls = Conf.CreateEntry<ModInput.VanillaOperation>(
-                        $"Slot{i}_Control",
-                        ModInput.VanillaOperation.None
-                    ),
+                SpellSlot.Id slotId = (SpellSlot.Id)i;
 
-                    confEntrySpell = Conf.CreateEntry<MagicType>(
-                        $"Slot{i}_Spell",
-                        default
-                    )
-                };
+                Slots[i] = new ImGuiSlot(SpellSlot.GetSlot(slotId));
             }
 
             IsInitialized = true;
         }
 
-        // -------------------------
-        // Draw All Slots
-        // -------------------------
 
-        private static bool drawLoggedExceptionOnce = false;
-
+        // -------------------------
+        // Draw All slots
+        // -------------------------
         public static void Draw()
         {
             if (!IsInitialized)
@@ -79,40 +118,7 @@ namespace owd.SpellSlots
 
                 for (int i = 0; i < Slots.Length; i++)
                 {
-                    var slot = Slots[i];
-
-                    GUILayout.BeginVertical("box"); // each slot boxed
-
-                    GUILayout.Label($"Slot {i}");
-
-                    // ✅ Columns
-                    GUILayout.BeginHorizontal();
-
-                    // ---------------- CONTROL COLUMN ----------------
-                    GUILayout.BeginVertical(GUILayout.Width(130));
-
-                    DrawEnumDropdown(
-                        $"Control##{i}",
-                        slot?.confEntryControls,
-                        _cachedOperations
-                    );
-
-                    GUILayout.EndVertical();
-
-                    // ---------------- SPELL COLUMN ----------------
-                    GUILayout.BeginVertical(GUILayout.Width(130));
-
-                    DrawEnumDropdown(
-                        $"Spell##{i}",
-                        slot?.confEntrySpell,
-                        MagicHelpers.MagicNameByType
-                    );
-
-                    GUILayout.EndVertical();
-
-                    GUILayout.EndHorizontal();
-
-                    GUILayout.EndVertical();
+                    Slots[i]?.Draw();
                 }
             }
             catch (Exception ex)
@@ -120,67 +126,9 @@ namespace owd.SpellSlots
                 if (!drawLoggedExceptionOnce)
                 {
                     drawLoggedExceptionOnce = true;
-                    PluginLogger.LogError($"ImGuiSlot.Draw Exception:\n{ex}");
+                    PluginLogger.LogError($"ImGuiSlots.Draw Exception:\n{ex}");
                 }
-            }
-        }
-        private static string _dropdownOpenLabel;
-                // -------------------------
-                // Generic Enum Dropdown
-                // -------------------------
-        private static void DrawEnumDropdown<T>(
-            string label,
-            Conf.Entry<T> entry,
-            Dictionary<T, string> values
-        ) where T : Enum
-        {
-            if (entry == null || values == null || values.Count == 0)
-                return;
-
-            GUILayout.BeginVertical();
-
-            try
-            {
-                GUILayout.Label(label);
-
-                if (GUILayout.Button(values[entry.melonEntry.Value]))
-                {
-                    _dropdownOpenLabel = label;
-                }
-
-                if (_dropdownOpenLabel == label)
-                {
-                    GUILayout.BeginVertical("box");
-
-                    foreach (var kvp in values)
-                    {
-                        if (GUILayout.Button(kvp.Value))
-                        {
-                            if (!EqualityComparer<T>.Default.Equals(entry.melonEntry.Value, kvp.Key))
-                            {
-                                entry.melonEntry.Value = kvp.Key;
-                                MelonPreferences.Save();
-                            }
-                            _dropdownOpenLabel = null;
-                            break;
-                        }
-                    }
-
-                    if (GUILayout.Button("Close"))
-                        _dropdownOpenLabel = null;
-
-                    GUILayout.EndVertical();
-                }
-            }
-            catch (Exception ex)
-            {
-                PluginLogger.LogWarning($"DrawEnumDropdown failed for {label}: {ex.Message}");
-            }
-            finally
-            {
-                GUILayout.EndVertical();
             }
         }
     }
-    
 }

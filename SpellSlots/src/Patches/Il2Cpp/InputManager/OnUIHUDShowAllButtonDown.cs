@@ -16,6 +16,12 @@ namespace owd.SpellSlots.Patches.Il2CppInputManagerPatches
             }
             
             PluginLogger.LogInfo("=== Il2Cpp.InputManager.OnUIHUDShowAllButtonDown PREFIX ===");
+
+            if(ImGui.IsOpen)
+            {
+                PluginLogger.LogInfo("=== Il2Cpp.InputManager.OnUIHUDShowAllButtonDown Blocking: ImGui.IsOpen ===");
+                return false;
+            }
             
             return true;
         }

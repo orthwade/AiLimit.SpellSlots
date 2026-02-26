@@ -16,7 +16,7 @@ namespace owd.SpellSlots.Patches.Il2CppInputManagerPatches
             
             PluginLogger.LogInfo("=== Il2Cpp.InputManager.PlayerUseCommonItemInput PREFIX ===");
 
-            if(ModInput.CheckVanillaOperationAndCastSpell(ModInput.VanillaOperation.UseLifeDew))
+            if(ModInput.CheckControlOverrideAndCastSpell(ControlOverride.UseLifeDew))
             {
                 return false;
             }

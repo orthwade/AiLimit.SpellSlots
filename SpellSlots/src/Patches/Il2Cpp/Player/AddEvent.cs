@@ -24,7 +24,7 @@ namespace owd.SpellSlots.Patches.Il2CppPlayerPatches
                     break;
 
                 case Il2CppGameDef.InputSettingType.UseSpecialMagic:
-                    if(ModInput.CheckVanillaOperationAndCastSpell(ModInput.VanillaOperation.UseFrameAbility))
+                    if(ModInput.CheckControlOverrideAndCastSpell(ControlOverride.UseFrameAbility))
                     {
                         return false;
                     }

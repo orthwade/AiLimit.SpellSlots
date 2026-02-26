@@ -17,6 +17,12 @@ namespace owd.SpellSlots.Patches.Il2CppInputManagerPatches
             
             PluginLogger.LogInfo("=== Il2Cpp.InputManager.UICancelInput PREFIX ===");
             
+            if(ImGui.IsOpen)
+            {
+                PluginLogger.LogInfo("=== Il2Cpp.InputManager.UICancelInput Blocking: ImGui.IsOpen ===");
+                return false;
+            }
+            
             return true;
         }
 

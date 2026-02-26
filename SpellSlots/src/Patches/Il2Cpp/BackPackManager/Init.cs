@@ -18,47 +18,6 @@ namespace owd.SpellSlots.Patches.Il2CppBackPackManagerPatches
             }
 
             PluginLogger.LogInfo("=== Il2Cpp.BackPackManager.Init POSTFIX ===");
-            
-            Il2CppSystem.Collections.Generic.List<MagicInfo> magicInBackpack = MagicSystem.GetMagicsInBackpack();
-            
-            foreach(MagicInfo magicInfo in magicInBackpack)
-            {
-                MagicHelpers.ModMagic modMagic = MagicHelpers.AddInventoryRecord(magicInfo);
-
-                if(modMagic != null)
-                {
-                    switch(modMagic.MagicType)
-                    {
-                        case MagicType.ElectroRailGun:
-                            ModInput.Set(   ModInput.Slot.Id.Slot0, 
-                                            modMagic.MagicType, 
-                                            ModInput.VanillaOperation.InteractCheck);
-                            break;
-                        case MagicType.PartReform:
-                            ModInput.Set(   ModInput.Slot.Id.Slot1, 
-                                            modMagic.MagicType, 
-                                            ModInput.VanillaOperation.UseLifeDew);
-                            break;
-                        case MagicType.NecroFireStorm:
-                            ModInput.Set(   ModInput.Slot.Id.Slot2, 
-                                            modMagic.MagicType, 
-                                            ModInput.VanillaOperation.Sprint);
-                            break;
-                        case MagicType.ThunderBallCloud:
-                            ModInput.Set(   ModInput.Slot.Id.Slot3, 
-                                            modMagic.MagicType, 
-                                            ModInput.VanillaOperation.Jump);
-                            break;
-                        case MagicType.SuperElectroRailGun:
-                            ModInput.Set(   ModInput.Slot.Id.Slot4, 
-                                            modMagic.MagicType, 
-                                            ModInput.VanillaOperation.CastSpell);
-                            break;
-                        default:
-                            break;
-                    }
-                }
-            }
 
             CachedObjects.backPackManager = __instance;
 

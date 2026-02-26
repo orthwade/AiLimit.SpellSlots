@@ -17,7 +17,7 @@ namespace owd.SpellSlots.Patches.Il2CppInputManagerPatches
             
             PluginLogger.LogInfo("=== Il2Cpp.InputManager.PlayerLookTargetInput PREFIX ===");
 
-            if(ModInput.CheckVanillaOperationAndCastSpell(ModInput.VanillaOperation.LockResetCamera))
+            if(ModInput.CheckControlOverrideAndCastSpell(ControlOverride.LockResetCamera))
             {
                 return false;
             }

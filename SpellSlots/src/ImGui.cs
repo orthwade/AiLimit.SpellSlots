@@ -1,3 +1,4 @@
+using Il2Cpp;
 using MelonLoader;
 using UnityEngine;
 
@@ -18,10 +19,16 @@ namespace owd.SpellSlots
             if(IsInitialized)
                 return; 
 
-            ImGuiSlot.Initialize();
+            ImGuiSlots.Initialize();
             IsInitialized = true;
             _show = false;
         }
+
+        /// <summary>
+        /// Indicates whether the configuration window is currently shown.
+        /// Can be polled by other code (including patches) to suppress input.
+        /// </summary>
+        public static bool IsOpen => _show;
 
         public static void OnUpdate()
         {
@@ -77,7 +84,7 @@ namespace owd.SpellSlots
                 GUILayout.ExpandHeight(true)
             );
 
-            ImGuiSlot.Draw();
+            ImGuiSlots.Draw();
 
             GUILayout.EndScrollView();
 
