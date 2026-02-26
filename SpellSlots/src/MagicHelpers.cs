@@ -40,6 +40,8 @@ namespace owd.SpellSlots
 
             PluginLogger.LogInfo("Iterating magic types");
 
+            MagicNameByType[MagicType.None] = "None";
+
             foreach (var magicType in Enum.GetValues<MagicType>())
             {
                 PluginLogger.LogInfo($"Attempting to store MagicType: {magicType}");
@@ -69,8 +71,6 @@ namespace owd.SpellSlots
                 PluginLogger.LogInfo(
                     $"Storing magic name:\nMagicType: {magicType}\nDisplayName: {name}");
             }
-
-            MagicNameByType[MagicType.None] = "None";
         }
 
         public static void PrintBackpackMagicInfoDictionary(BackPackManager backPackManager)

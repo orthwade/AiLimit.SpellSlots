@@ -23,8 +23,15 @@ namespace owd.SpellSlots
         private static readonly List<string> _cachedOperationNames = 
         _cachedOperations.Values.ToList();
 
+        private static readonly List<ControlOverride> _cachedOperationValues = 
+        _cachedOperations.Keys.ToList();
+
         private static readonly List<string> _cachedMagicTypeNames = 
         MagicHelpers.MagicNameByType.Values.ToList();
+
+        private static readonly List<MagicType> _cachedMagicTypes = 
+        MagicHelpers.MagicNameByType.Keys.ToList();
+
         internal static string SpellSlotControlOverrideName(SpellSlot slot)
         {
             if (slot == null)
@@ -62,7 +69,7 @@ namespace owd.SpellSlots
                 int newControlIndex = controlDropdown.Draw();
                 if (newControlIndex >= 0)
                 {
-                    spellSlot.SetControlOverride((ControlOverride)newControlIndex);
+                    spellSlot.SetControlOverride(_cachedOperationValues[newControlIndex]);
                     Conf.SetSpellSlotEntry(spellSlot);
                 }
                 GUILayout.EndVertical();
@@ -71,7 +78,7 @@ namespace owd.SpellSlots
                 int newSpellTypeIndex = spellDropdown.Draw();
                 if (newSpellTypeIndex >= 0)
                 {
-                    spellSlot.SetMagicType((MagicType)newSpellTypeIndex);
+                    spellSlot.SetMagicType(_cachedMagicTypes[newSpellTypeIndex]);
                     Conf.SetSpellSlotEntry(spellSlot);
                 }
                 GUILayout.EndVertical();

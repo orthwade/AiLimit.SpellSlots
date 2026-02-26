@@ -13,7 +13,6 @@ namespace owd.SpellSlots.Patches.Il2CppPlayerPatches
             {
                 return true;
             }
-            
             PluginLogger.LogInfo("=== Il2Cpp.Player.AddEvent PREFIX ===");
             PluginLogger.LogInfo($"AddEvent: {(controlEvent) }");
 
@@ -25,6 +24,13 @@ namespace owd.SpellSlots.Patches.Il2CppPlayerPatches
 
                 case Il2CppGameDef.InputSettingType.UseSpecialMagic:
                     if(ModInput.CheckControlOverrideAndCastSpell(ControlOverride.UseFrameAbility))
+                    {
+                        return false;
+                    }
+                    break;
+
+                case Il2CppGameDef.InputSettingType.Interaction:
+                    if(ModInput.CheckControlOverrideAndCastSpell(ControlOverride.InteractCheck))
                     {
                         return false;
                     }

@@ -18,6 +18,13 @@ namespace owd.SpellSlots.Patches.Il2CppBackPackManagerPatches
             }
 
             PluginLogger.LogInfo("=== Il2Cpp.BackPackManager.Init POSTFIX ===");
+            
+            Il2CppSystem.Collections.Generic.List<MagicInfo> magicInBackpack = MagicSystem.GetMagicsInBackpack();
+            
+            foreach(MagicInfo magicInfo in magicInBackpack)
+            {
+                MagicHelpers.ModMagic modMagic = MagicHelpers.AddInventoryRecord(magicInfo);
+            }
 
             CachedObjects.backPackManager = __instance;
 

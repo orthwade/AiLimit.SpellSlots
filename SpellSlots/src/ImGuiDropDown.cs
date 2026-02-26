@@ -16,7 +16,7 @@ public class ImGuiDropDown
 
     public int Draw()
     {
-        int result = -1;
+        int result = selectedIndex;
 
         GUILayout.BeginVertical(GUILayout.Width(200));
 
@@ -39,7 +39,6 @@ public class ImGuiDropDown
                 {
                     selectedIndex = i;
                     isOpen = false;
-                    result = i;
                 }
             }
 
@@ -47,7 +46,12 @@ public class ImGuiDropDown
         }
 
         GUILayout.EndVertical();
-        
+
+        if(selectedIndex != result)
+            result = selectedIndex;
+        else
+            result = -1;
+
         return result;
     }
 
