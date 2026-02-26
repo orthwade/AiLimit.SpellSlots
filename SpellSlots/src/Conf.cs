@@ -1,70 +1,51 @@
-using System;
-using HarmonyLib;
-using UnityEngine;
+using MelonLoader;
+using MelonLoader.Utils;
 
 namespace owd.SpellSlots
 {
     internal static class Conf
     {
-        public static bool IsLoggingEnabled() => true;
-        
-        // private static ConfigEntry<bool> enabled = null;
+        private static MelonPreferences_Category _category;
+        private static MelonPreferences_Entry<bool> _loggingEnabled;
 
-        // private static ConfigEntry<int> refreshRate = null; 
+        public class Entry<T>
+        {
+            public MelonPreferences_Entry<T> melonEntry;
+            public string Name { get; }
 
-        // public static void Init(ConfigFile config)
-        // {
-        //     // enabled = config.Bind(
-        //     //     "General",
-        //     //     "TemplateEntry",
-        //     //     true,
-        //     //     new ConfigDescription(
-        //     //         "",
-        //     //         null,
-        //     //         new ConfigurationManagerAttributes { Order = -2 }
-        //     //     )
-        //     // );
+            public Entry(string name, T defaultValue, MelonPreferences_Category category)
+            {
+                Name = name;
+                melonEntry = category.CreateEntry(Name, defaultValue);
+            }
+        }
 
-        //     // refreshRate = config.Bind(
-        //     //     "General",
-        //     //     "RefreshRate",
-        //     //     60,
-        //     //     new ConfigDescription(
-        //     //         "",
-        //     //         new AcceptableValueRange<int>(1, 10000),
-        //     //         new ConfigurationManagerAttributes { Order = -3 }
-        //     //     )
-        //     // );
+        public static void Init()
+        {
+            _category = MelonPreferences.CreateCategory("SpellSlots");
 
-        //     // refreshRate.SettingChanged += (_, __) =>
-        //     // {
-        //     //     Time.fixedDeltaTime = 1f / refreshRate.Value; // for example, 180 FPS
-        //     // };
-            
-        //     // enabled.SettingChanged += (_, __) =>
-        //     // {
-                
-        //     // };
-        // }
+            _category.SetFilePath(Path.Combine(MelonEnvironment.UserDataDirectory, "owd.SpellSlots.cfg"));
 
-        // public static int RefreshRate()
-        // {
-        //     if (refreshRate == null)
-        //     {
-        //         return 60;
-        //     }
+            MelonPreferences.Load();
 
-        //     return refreshRate.Value;
-        // }
+            _loggingEnabled = _category.CreateEntry("LoggingEnabled", true);
+        }
 
-        // public static bool IsEnabled()
-        // {
-        //     if(enabled == null)
-        //     {
-        //         return false;
-        //     }
+        public static void Load()
+        {
+            MelonPreferences.Load();
+        }
 
-        //     return enabled.Value;
-        // }
+        public static Entry<T> CreateEntry<T>(string entryName, T defaultValue)
+        {
+            Entry<T> entry = new Entry<T>(entryName, defaultValue, _category);
+            return entry;
+        }
+
+        public static bool IsLoggingEnabled()
+            => _loggingEnabled?.Value ?? true;
+
+        public static void SetLogging(bool value)
+            => _loggingEnabled.Value = value;
     }
 }

@@ -61,6 +61,8 @@ namespace owd.SpellSlots.Patches.Il2CppBackPackManagerPatches
             }
 
             CachedObjects.backPackManager = __instance;
+
+            MagicHelpers.PrintBackpackMagicInfoDictionary(__instance);
         }
     }
 }

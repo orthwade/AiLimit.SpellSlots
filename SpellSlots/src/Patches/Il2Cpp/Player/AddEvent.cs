@@ -17,9 +17,21 @@ namespace owd.SpellSlots.Patches.Il2CppPlayerPatches
             PluginLogger.LogInfo("=== Il2Cpp.Player.AddEvent PREFIX ===");
             PluginLogger.LogInfo($"AddEvent: {(controlEvent) }");
 
-            if(controlEvent == Il2CppGameDef.InputSettingType.CheckStatus)
+            switch(controlEvent)
             {
-                ModInput.SpellFrameActive = true;
+                case Il2CppGameDef.InputSettingType.CheckStatus:
+                    ModInput.SpellFrameActive = true;
+                    break;
+
+                case Il2CppGameDef.InputSettingType.UseSpecialMagic:
+                    if(ModInput.CheckVanillaOperationAndCastSpell(ModInput.VanillaOperation.UseFrameAbility))
+                    {
+                        return false;
+                    }
+                    break;
+                    
+                default:
+                    break;
             }
 
             return true;

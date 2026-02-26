@@ -10,7 +10,7 @@ namespace owd.SpellSlots
         public enum VanillaOperation
         {
             None,
-            LockResetCamera,
+            LockResetCamera, 
             UseItem,
             UseLifeDew,
             InteractCheck,

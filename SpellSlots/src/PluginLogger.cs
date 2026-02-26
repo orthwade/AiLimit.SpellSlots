@@ -29,7 +29,7 @@ namespace owd.SpellSlots
             if (!IsEnabled() || _logger == null)
                 return;
 
-            _logger.Msg($"[{PluginName}] {message}");
+            _logger.Msg(message);
         }
 
         public static void LogWarning(string message)
@@ -37,7 +37,7 @@ namespace owd.SpellSlots
             if (!IsEnabled() || _logger == null)
                 return;
 
-            _logger.Warning($"[{PluginName}] {message}");
+            _logger.Warning(message);
         }
 
         public static void LogError(string message)
@@ -45,7 +45,7 @@ namespace owd.SpellSlots
             if (!IsEnabled() || _logger == null)
                 return;
 
-            _logger.Error($"[{PluginName}] {message}");
+            _logger.Error(message);
         }
     }
 }

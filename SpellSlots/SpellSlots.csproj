@@ -73,11 +73,16 @@
       <HintPath>$(GameDir)\MelonLoader\net6\Il2CppInterop.Runtime.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+    <HintPath>$(GameDir)\MelonLoader\Il2CppAssemblies\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
 
   <!-- ================= DEPENDENCIES ================= -->
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="UniverseLib.IL2CPP.Unhollower" Version="1.5.1" />
   </ItemGroup>
 
   <!-- ================= AUTO DEPLOY ================= -->
@@ -87,9 +92,7 @@
   <Exec Command="powershell -Command &quot;while (Get-Process -Name '$(ProcessName)' -ErrorAction SilentlyContinue) { Stop-Process -Name '$(ProcessName)' -Force; Start-Sleep -Milliseconds 200 }&quot;" />
 
     <!-- Copy Mod DLL to Mods folder -->
-    <Copy SourceFiles="$(TargetDir)$(TargetName).dll"
-          DestinationFolder="$(GameDir)\Mods\"
-          OverwriteReadOnlyFiles="true" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).dll" DestinationFolder="$(GameDir)\Mods\" OverwriteReadOnlyFiles="true" />
 
     <!-- Restart Game -->
     <Exec Command="powershell -Command &quot;Start-Process 'steam://run/2407270'&quot;" />

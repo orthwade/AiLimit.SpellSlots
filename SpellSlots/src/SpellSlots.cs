@@ -19,8 +19,23 @@ namespace owd.SpellSlots
 
             ModInput.Init();
 
+            Conf.Init();
+            Conf.SetLogging(false);
+            MelonPreferences.Save();
+            MelonLogger.Msg("LoggingEnabled set to false and saved.");
+
             _harmony = new HarmonyLib.Harmony("com.owd.AiLimit.SpellSlots");
             _harmony.PatchAll();
+
+        }
+        public override void OnUpdate()
+        {
+            ImGui.OnUpdate();
+        }
+
+        public override void OnGUI()
+        {
+            ImGui.OnGUI();
         }
     }
 }

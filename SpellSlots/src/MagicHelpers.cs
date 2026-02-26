@@ -24,6 +24,65 @@ namespace owd.SpellSlots
         private static Dictionary<int, ModMagic> magicInBackpackByDefineId = new Dictionary<int, ModMagic>();
         private static Dictionary<MagicType, ModMagic> magicInBackpackByType = new Dictionary<MagicType, ModMagic>();
 
+        public static readonly Dictionary<MagicType, string> MagicNameByType = 
+        new Dictionary<MagicType, string>();
+
+
+        public static void Init()
+        {
+            if (GlobalConfig.ConfigData == null)
+                return;
+
+            if(LocalizationManager.Instance == null)
+            {
+                return;
+            }
+
+            PluginLogger.LogInfo("Iterating magic types");
+
+            foreach (var magicType in Enum.GetValues<MagicType>())
+            {
+                PluginLogger.LogInfo($"Attempting to store MagicType: {magicType}");
+                
+                if (magicType == MagicType.None)
+                {
+                    PluginLogger.LogInfo("Skipping None");
+                    continue;
+                }
+
+                var define = GlobalConfig.ConfigData.GetMagicByType(magicType);
+                if (define == null)
+                {
+                    PluginLogger.LogWarning("magicDefine is null");
+                    continue;
+                }
+
+                var name = LocalizationManager.Instance.GetCurLocal(define.NameID);
+                if (string.IsNullOrEmpty(name))
+                {
+                    PluginLogger.LogWarning("name is null or empty");
+                    continue;
+                }
+
+                MagicNameByType[magicType] = name;
+
+                PluginLogger.LogInfo(
+                    $"Storing magic name:\nMagicType: {magicType}\nDisplayName: {name}");
+            }
+
+            MagicNameByType[MagicType.None] = "None";
+        }
+
+        public static void PrintBackpackMagicInfoDictionary(BackPackManager backPackManager)
+        {
+            PluginLogger.LogInfo("PrintBackpackMagicInfoDictionary");
+
+            foreach(var kvp in backPackManager.MagicDic)
+            {
+                PluginLogger.LogInfo(kvp.Value.Name);
+            }
+        }
+
         public static ModMagic AddInventoryRecord(MagicInfo magicInfo)
         {
             if (magicInfo == null)
@@ -49,10 +108,12 @@ namespace owd.SpellSlots
             magicInBackpackByDefineId.Add(magicInfo.DefineId, modMagic);
             magicInBackpackByType.Add(modMagic.MagicType, modMagic);
 
-            string msg = magicInfo.Name + "added to records\n" +
-            "Define ID:" + magicInfo.DefineId +
-            "\nUnique ID: " + magicInfo.UniqueID +
-            "\nFamily ID: " + magicInfo.FamilyID;
+            string msg = "Magic added to records" +
+            "\nDisplay Name: "  + magicInfo.Name +
+            "\nMagicType: "     + modMagic.MagicType +
+            "\nDefine ID:"      + magicInfo.DefineId +
+            "\nUnique ID: "     + magicInfo.UniqueID +
+            "\nFamily ID: "     + magicInfo.FamilyID;
 
             PluginLogger.LogInfo(msg);
 

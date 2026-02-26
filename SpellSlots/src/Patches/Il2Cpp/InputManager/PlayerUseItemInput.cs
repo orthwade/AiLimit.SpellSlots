@@ -16,6 +16,11 @@ namespace owd.SpellSlots.Patches.Il2CppInputManagerPatches
             }
             
             PluginLogger.LogInfo("=== Il2Cpp.InputManager.PlayerUseItemInput PREFIX ===");
+
+            if(ModInput.CheckVanillaOperationAndCastSpell(ModInput.VanillaOperation.UseItem))
+            {
+                return false;
+            }
             
             return true;
         }
