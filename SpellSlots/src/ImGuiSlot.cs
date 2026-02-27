@@ -73,18 +73,38 @@ namespace owd.SpellSlots
                 int newControlIndex = controlDropdown.Draw();
                 if (newControlIndex >= 0)
                 {
+                    PluginLogger.LogInfo($"Slot {spellSlot.IntId() + 1} Control Override changed to {_cachedOperationValues[newControlIndex]}");
+
                     ControlOverride newControl = _cachedOperationValues[newControlIndex];
                     spellSlot.SetControlOverride(newControl);
                     Conf.SetSpellSlotEntry(spellSlot);
 
-                    if(newControl != ControlOverride.None)
+                    if (newControl != ControlOverride.None)
                     {
-                        foreach(var slot in SpellSlot.GetSlots())
+                        PluginLogger.LogInfo($"Ensuring no duplicate control overrides for Slot {spellSlot.IntId() + 1} with Control Override {newControl}");
+
+                        // collect slots that will be reset so the UI can be updated afterwards
+                        var resetSlots = new System.Collections.Generic.List<SpellSlot>();
+
+                        foreach (var slot in SpellSlot.GetSlots())
                         {
-                            if(slot != spellSlot && slot.controlOverride == newControl)
+                            if (slot != spellSlot && slot.controlOverride == newControl)
                             {
+                                PluginLogger.LogInfo($"Resetting Slot {slot.IntId() + 1} Control Override from {newControl} to None to avoid duplicates");
+                                resetSlots.Add(slot);
+
                                 slot.SetControlOverride(ControlOverride.None);
                                 Conf.SetSpellSlotEntry(slot);
+                            }
+                        }
+
+                        // update any ImGuiSlot dropdowns corresponding to the reset spell slots
+                        foreach (var uiSlot in Slots)
+                        {
+                            if (uiSlot != null && resetSlots.Contains(uiSlot.spellSlot))
+                            {
+                                PluginLogger.LogInfo($"Resetting Slot {uiSlot.spellSlot.IntId() + 1} Control Dropdown to None to reflect change in underlying SpellSlot");
+                                uiSlot.controlDropdown.SetSelected(_cachedOperationValues.IndexOf(ControlOverride.None));
                             }
                         }
                     }

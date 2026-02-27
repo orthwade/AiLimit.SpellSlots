@@ -1,42 +1,50 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ImGuiDropDown
 {
-    public List<string> buttons = new List<string>();
+    public List<string> Buttons = new List<string>();
 
-    private bool isOpen = false;
-    public int selectedIndex = -1;
+    public int SelectedIndex { get; private set; } = -1;
+
+    private bool isOpen;
 
     public ImGuiDropDown(List<string> buttons, int index = -1)
     {
-        this.buttons = buttons;
-        this.selectedIndex = index;
+        Buttons = buttons ?? new List<string>();
+        SelectedIndex = Mathf.Clamp(index, -1, Buttons.Count - 1);
     }
 
-    public int Draw()
+    /// <summary>
+    /// Draws the dropdown.
+    /// Returns the newly selected index, or -1 if nothing changed.
+    /// </summary>
+    public int Draw(float width = 200f, float buttonHeight = 25f)
     {
-        int result = selectedIndex;
+        int previousIndex = SelectedIndex;
 
-        GUILayout.BeginVertical(GUILayout.Width(200));
+        GUILayout.BeginVertical(GUILayout.Width(width));
 
-        // Main button
-        string label = selectedIndex >= 0 ? buttons[selectedIndex] : buttons[0];
+        // Main dropdown button
+        string label = (SelectedIndex >= 0 && SelectedIndex < Buttons.Count)
+            ? Buttons[SelectedIndex]
+            : (Buttons.Count > 0 ? Buttons[0] : "Empty");
 
-        if (GUILayout.Button(label, GUILayout.Height(25)))
+        if (GUILayout.Button(label, GUILayout.Height(buttonHeight)))
         {
             isOpen = !isOpen;
         }
 
         // Dropdown list
-        if (isOpen)
+        if (isOpen && Buttons.Count > 0)
         {
             GUILayout.BeginVertical("box");
 
-            for (int i = 0; i < buttons.Count; i++)
+            for (int i = 0; i < Buttons.Count; i++)
             {
-                if (GUILayout.Button(buttons[i]))
+                if (GUILayout.Button(Buttons[i]))
                 {
-                    selectedIndex = i;
+                    SelectedIndex = i;
                     isOpen = false;
                 }
             }
@@ -46,19 +54,20 @@ public class ImGuiDropDown
 
         GUILayout.EndVertical();
 
-        if(selectedIndex != result)
-            result = selectedIndex;
-        else
-            result = -1;
-
-        return result;
+        // Return only if changed
+        return (SelectedIndex != previousIndex) ? SelectedIndex : -1;
     }
 
     public string GetSelected()
     {
-        if (selectedIndex < 0)
+        if (SelectedIndex < 0 || SelectedIndex >= Buttons.Count)
             return null;
 
-        return buttons[selectedIndex];
+        return Buttons[SelectedIndex];
+    }
+
+    public void SetSelected(int index)
+    {
+        SelectedIndex = Mathf.Clamp(index, -1, Buttons.Count - 1);
     }
 }

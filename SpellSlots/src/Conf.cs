@@ -4,7 +4,7 @@ using Il2CppGameDef;
 
 namespace owd.SpellSlots
 {
-    internal static class Conf
+    public static class Conf
     {
         private static MelonPreferences_Category _category;
         private static MelonPreferences_Entry<bool> _loggingEnabled;
